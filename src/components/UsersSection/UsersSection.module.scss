@@ -1,0 +1,5 @@
+@use "/src/common/styles/colors" as *;
+
+.container{
+    @include flex(row, wrap, space-between, stretch);
+}

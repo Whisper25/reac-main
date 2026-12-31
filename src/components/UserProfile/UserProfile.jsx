@@ -1,9 +1,10 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
-import styles from "./UserProfile.module.css";
+import styles from "./UserProfile.module.scss";
 import { mdiThumbUp } from "@mdi/js";
 import { mdiThumbDown } from "@mdi/js";
 import Icon from "@mdi/react";
+import cx from 'classnames';
 const UserProfile = (props) => {
   const {
     user: { name = "Anonim", age = 100, email = "anonim@gmail.com" },
@@ -13,7 +14,6 @@ const UserProfile = (props) => {
 
   const [IsDelete, setIsDelete] = useState(false);
 
-  const borderSelect = IsSelect ? "2px solid blue" : "2px solid gray";
   const changeIsSelect = () => {
     setIsSelect(!IsSelect);
   };
@@ -32,15 +32,21 @@ const UserProfile = (props) => {
   const changeIsDelete = () => {
     setIsDelete(true);
   };
+
+
+  const articleClasses =cx(styles["user-profile"], {
+   [styles['select']]: IsSelect,
+    [styles['nonselect']]: !IsSelect
+  })
   if (IsDelete) return null;
+
   return (
     <article
       onClick={changeIsSelect}
-      className={styles["user-profile"]}
-      style={{ border: borderSelect }}
+      className={articleClasses}
     >
       <button onClick={changeIsDelete}>X</button>
-      <h2>name: {name}</h2>
+      <h2>name: <span>{name}</span></h2>
       <h3>age: {age}</h3>
       <p>email: {email}</p>
       <p className={styles.flex}>
